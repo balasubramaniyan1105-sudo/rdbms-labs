@@ -1,0 +1,125 @@
+spool on;
+SQL> create table payroll(eno number(4),ename varchar(10),bpay number(7),hra number(6),da number(6),pf number(6),gpay number(7),npay number(7));
+
+Table created.
+
+SQL> insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay);
+Enter value for eno: 101
+Enter value for ename: bilal
+Enter value for bpay: 85000
+Enter value for hra: 0
+Enter value for da: 0
+Enter value for pf: 0
+Enter value for gpay: 0
+Enter value for npay: 0
+old   1: insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay)
+new   1: insert into payroll values(101,'bilal',85000,0,0,0,0,0)
+
+1 row created.
+
+SQL> /
+Enter value for eno: 102
+Enter value for ename: asif
+Enter value for bpay: 75000
+Enter value for hra: 0
+Enter value for da: 0
+Enter value for pf: 0
+Enter value for gpay: 0
+Enter value for npay: 0
+old   1: insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay)
+new   1: insert into payroll values(102,'asif',75000,0,0,0,0,0)
+
+1 row created.
+
+SQL> /
+Enter value for eno: 103
+Enter value for ename: abdul
+Enter value for bpay: 65000
+Enter value for hra: 0
+Enter value for da: 0
+Enter value for pf: 0
+Enter value for gpay: 0
+Enter value for npay: 0
+old   1: insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay)
+new   1: insert into payroll values(103,'abdul',65000,0,0,0,0,0)
+
+1 row created.
+
+SQL> /
+Enter value for eno: 104
+Enter value for ename: bala
+Enter value for bpay: 55000
+Enter value for hra: 0
+Enter value for da: 0
+Enter value for pf: 0
+Enter value for gpay: 0
+Enter value for npay: 0
+old   1: insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay)
+new   1: insert into payroll values(104,'bala',55000,0,0,0,0,0)
+
+1 row created.
+
+SQL> /
+Enter value for eno: 105
+Enter value for ename: dhaya
+Enter value for bpay: 50000
+Enter value for hra: 0
+Enter value for da: 0
+Enter value for pf: 0
+Enter value for gpay: 0
+Enter value for npay: 0
+old   1: insert into payroll values(&eno,'&ename',&bpay,&hra,&da,&pf,&gpay,&npay)
+new   1: insert into payroll values(105,'dhaya',50000,0,0,0,0,0)
+
+1 row created.
+
+SQL> select * from payroll;
+
+       ENO ENAME	    BPAY	HRA	    DA	       PF	GPAY
+---------- ---------- ---------- ---------- ---------- ---------- ----------
+      NPAY
+----------
+       101 bilal	   85000	  0	     0		0	   0
+	 0
+
+       102 asif 	   75000	  0	     0		0	   0
+	 0
+
+       103 abdul	   65000	  0	     0		0	   0
+	 0
+
+
+       ENO ENAME	    BPAY	HRA	    DA	       PF	GPAY
+---------- ---------- ---------- ---------- ---------- ---------- ----------
+      NPAY
+----------
+       104 bala 	   55000	  0	     0		0	   0
+	 0
+
+       105 dhaya	   50000	  0	     0		0	   0
+	 0
+SQL> set serveroutput on;
+SQL> declare
+  2  cursor a is select * from payroll;
+  3  X payroll % rowtype;
+  4  begin
+  5  open a;
+  6  loop
+  7  fetch a into X;
+  8  EXIT WHEN a%NOTFOUND;
+  9  X.hra:=X.bpay*0.5;
+ 10  X.pf:=X.bpay*0.12;
+ 11  X.da:=X.bpay*0.15;
+ 12  X.gpay:=X.bpay+X.hra+X.da;
+ 13  X.npay:=X.gpay-X.pf;
+ 14  update payroll set hra=X.hra,da=X.da,pf=X.pf,gpay=X.gpay,npay=X.npay where eno=X.eno;
+ 15  end loop;
+ 16  close a;
+ 17  end;
+ 18  /
+
+PL/SQL procedure successfully completed.
+
+SQL> commit;
+
+Commit complete.

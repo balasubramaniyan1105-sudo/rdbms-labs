@@ -1,0 +1,594 @@
+tudent@administrator-IdeaCentre-3-07IMB05:~$ sudo service oracle-xe Start 
+[sudo] password for student: 
+Usage: /etc/init.d/oracle-xe {start|stop|restart|force-reload|configure|status|enable|disable}
+student@administrator-IdeaCentre-3-07IMB05:~$ sqlplus
+
+SQL*Plus: Release 11.2.0.2.0 Production on Fri Nov 14 09:26:19 2025
+
+Copyright (c) 1982, 2011, Oracle.  All rights reserved.
+
+Enter user-name: student
+Enter password: 
+ERROR:
+ORA-28002: the password will expire within 7 days
+
+
+
+Connected to:
+Oracle Database 11g Express Edition Release 11.2.0.2.0 - 64bit Production
+
+SQL> spool on;
+SQL> create table customer1(cid number(3),cname,varchar2(20),caddr varchar2(20));^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[                 
+SQL> create table customer1(cid number(3),cname varchar2(20),caddr varchar2(20));
+
+Table created.
+
+SQL> insert into customer1 values(&cid,'cname','&caddr');
+Enter value for cid: 001
+Enter value for caddr: 002
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(001,'cname','002')
+
+1 row created.
+
+SQL> /
+Enter value for cid: oo3
+Enter value for caddr: 005
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(oo3,'cname','005')
+insert into customer1 values(oo3,'cname','005')
+                             *
+ERROR at line 1:
+ORA-00984: column not allowed here
+
+
+SQL> /
+Enter value for cid: 004
+Enter value for caddr: 005
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(004,'cname','005')
+
+1 row created.
+
+SQL> /
+Enter value for cid: 006
+Enter value for caddr: bike
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(006,'cname','bike')
+
+1 row created.
+
+SQL> \
+SP2-0042: unknown command "\" - rest of line ignored.
+SQL> /
+Enter value for cid: 210
+Enter value for caddr: cycle
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(210,'cname','cycle')
+
+1 row created.
+
+SQL> /
+Enter value for cid: 110
+Enter value for caddr: bus
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(110,'cname','bus')
+
+1 row created.
+
+SQL> 120
+SP2-0226: Invalid line number
+SQL> /
+Enter value for cid: 224
+Enter value for caddr: sumo
+old   1: insert into customer1 values(&cid,'cname','&caddr')
+new   1: insert into customer1 values(224,'cname','sumo')
+
+1 row created.
+
+SQL> desc customer1;
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID						    NUMBER(3)
+ CNAME						    VARCHAR2(20)
+ CADDR						    VARCHAR2(20)
+
+SQL> select * from customer1;
+
+       CID CNAME		CADDR
+---------- -------------------- --------------------
+	 1 cname		002
+	 4 cname		005
+	 6 cname		bike
+       210 cname		cycle
+       110 cname		bus
+       224 cname		sumo
+
+6 rows selected.
+
+SQL> create table account(anum number(15),bname varchar2(20),balance number(20));
+
+Table created.
+
+SQL> insert into account values(&anum,'&bname','&balance');
+Enter value for anum: 10000
+Enter value for bname: iob
+Enter value for balance: 25000 
+old   1: insert into account values(&anum,'&bname','&balance')
+new   1: insert into account values(10000,'iob','25000')
+
+1 row created.
+
+SQL> /
+Enter value for anum: 150000
+Enter value for bname: canara
+Enter value for balance: 50666
+old   1: insert into account values(&anum,'&bname','&balance')
+new   1: insert into account values(150000,'canara','50666')
+
+1 row created.
+
+SQL> /
+Enter value for anum: 340000
+Enter value for bname: sbi
+Enter value for balance: 34000
+old   1: insert into account values(&anum,'&bname','&balance')
+new   1: insert into account values(340000,'sbi','34000')
+
+1 row created.
+
+SQL> /
+Enter value for anum: 760000
+Enter value for bname: indian
+Enter value for balance: 34000
+old   1: insert into account values(&anum,'&bname','&balance')
+new   1: insert into account values(760000,'indian','34000')
+
+1 row created.
+
+SQL> /
+Enter value for anum: 700000
+Enter value for bname: karunya
+Enter value for balance: 20030
+old   1: insert into account values(&anum,'&bname','&balance')
+new   1: insert into account values(700000,'karunya','20030')
+
+1 row created.
+
+SQL> desc account
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ANUM						    NUMBER(15)
+ BNAME						    VARCHAR2(20)
+ BALANCE					    NUMBER(20)
+
+SQL> select * from account;
+
+      ANUM BNAME		   BALANCE
+---------- -------------------- ----------
+     10000 iob			     25000
+    150000 canara		     50666
+    340000 sbi			     34000
+    760000 indian		     34000
+    700000 karunya		     20030
+
+SQL> create table loan(into numbers(lno number(10),bname varchar2(20),amount number(25),primary key (lno));
+create table loan(into numbers(lno number(10),bname varchar2(20),amount number(25),primary key (lno))
+                  *
+ERROR at line 1:
+ORA-00904: : invalid identifier
+
+
+SQL> craete table loan(lno number(10),bname varchar2(20),amount number(24),primary key (ln0))^[[C^[[C^[[C^[[C^[^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[C^[[ 
+SP2-0734: unknown command beginning "craete tab..." - rest of line ignored.
+SQL> create table loan(lno number(10
+  2  
+SQL> craete table loan(lno number(10),bname varchar2(20),amount number(21),primary key(lno));
+SP2-0734: unknown command beginning "craete tab..." - rest of line ignored.
+SQL> create table loan(lno number(10),bname varchar2(20),amount number(24),primary key(lno));
+create table loan(lno number(10),bname varchar2(20),amount number(24),primary key(lno))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> create table loan1(lno number(10),bname varchar2(20),amount number(20),primary key(lno));
+
+Table created.
+
+SQL> insert into loan1 values(&lno,'&bname',&amount)  
+  2  
+SQL> insert into loan1 values(&lno,'&bname',&amount)
+  2  /
+Enter value for lno: 123
+Enter value for bname: iob
+Enter value for amount: 23456
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(123,'iob',23456)
+
+1 row created.
+
+SQL> /
+Enter value for lno: 456
+Enter value for bname: indian
+Enter value for amount: 54663
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(456,'indian',54663)
+
+1 row created.
+
+SQL> /
+Enter value for lno: 890
+Enter value for bname: canara
+Enter value for amount: 90088
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(890,'canara',90088)
+
+1 row created.
+
+SQL> /
+Enter value for lno: sib
+Enter value for bname: 78900
+Enter value for amount: 98089
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(sib,'78900',98089)
+insert into loan1 values(sib,'78900',98089)
+                         *
+ERROR at line 1:
+ORA-00984: column not allowed here
+
+
+SQL> /
+Enter value for lno: 899
+Enter value for bname: 76900
+Enter value for amount: 123000
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(899,'76900',123000)
+
+1 row created.
+
+SQL> /
+Enter value for lno: 345
+Enter value for bname: karunya
+Enter value for amount: 345000
+old   1: insert into loan1 values(&lno,'&bname',&amount)
+new   1: insert into loan1 values(345,'karunya',345000)
+
+1 row created.
+
+SQL> desc loan1
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ LNO					   NOT NULL NUMBER(10)
+ BNAME						    VARCHAR2(20)
+ AMOUNT 					    NUMBER(20)
+
+SQL> select * from loan1;
+
+       LNO BNAME		    AMOUNT
+---------- -------------------- ----------
+       123 iob			     23456
+       456 indian		     54663
+       890 canara		     90088
+       899 76900		    123000
+       345 karunya		    345000
+
+SQL> create table branch(bname varchar2(23),bcity varchar2(21),assets number(20));
+
+Table created.
+
+SQL> desc branch
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BNAME						    VARCHAR2(23)
+ BCITY						    VARCHAR2(21)
+ ASSETS 					    NUMBER(20)
+
+SQL> insert into branch values('&bname','&bcity',&assets)
+  2  /
+Enter value for bname: iob
+Enter value for bcity: kerala
+Enter value for assets: 32000
+old   1: insert into branch values('&bname','&bcity',&assets)
+new   1: insert into branch values('iob','kerala',32000)
+
+1 row created.
+
+SQL> /
+Enter value for bname: indian
+Enter value for bcity: pudukkottai
+Enter value for assets: 34000
+old   1: insert into branch values('&bname','&bcity',&assets)
+new   1: insert into branch values('indian','pudukkottai',34000)
+
+1 row created.
+
+SQL> /
+Enter value for bname: iob
+Enter value for bcity: erode
+Enter value for assets: 34500
+old   1: insert into branch values('&bname','&bcity',&assets)
+new   1: insert into branch values('iob','erode',34500)
+
+1 row created.
+
+SQL> /
+Enter value for bname: canara
+Enter value for bcity: kanchipuram
+Enter value for assets: 45000
+old   1: insert into branch values('&bname','&bcity',&assets)
+new   1: insert into branch values('canara','kanchipuram',45000)
+
+1 row created.
+
+SQL> /
+Enter value for bname: iob
+Enter value for bcity: chennai
+Enter value for assets: 78990
+old   1: insert into branch values('&bname','&bcity',&assets)
+new   1: insert into branch values('iob','chennai',78990)
+
+1 row created.
+
+SQL> select * from branch;
+
+BNAME			BCITY			  ASSETS
+----------------------- --------------------- ----------
+iob			kerala			   32000
+indian			pudukkottai		   34000
+iob			erode			   34500
+canara			kanchipuram		   45000
+iob			chennai 		   78990
+
+SQL> create table depositor values('&cname',&anum')
+  2  /
+Enter value for cname: imam
+Enter value for anum: 778
+old   1: create table depositor values('&cname',&anum')
+new   1: create table depositor values('imam',778')
+create table depositor values('imam',778')
+                       *
+ERROR at line 1:
+ORA-00922: missing or invalid option
+
+
+SQL> /
+Enter value for cname: gopi
+Enter value for anum: 997
+old   1: create table depositor values('&cname',&anum')
+new   1: create table depositor values('gopi',997')
+create table depositor values('gopi',997')
+                       *
+ERROR at line 1:
+ORA-00922: missing or invalid option
+
+
+SQL> create table depositor values('&cname','&anum')
+  2  /
+Enter value for cname: gopi
+Enter value for anum: 789
+old   1: create table depositor values('&cname','&anum')
+new   1: create table depositor values('gopi','789')
+create table depositor values('gopi','789')
+                       *
+ERROR at line 1:
+ORA-00922: missing or invalid option
+
+
+SQL> create table depositor values('&name',&anum);
+Enter value for name: hari
+Enter value for anum: 33
+old   1: create table depositor values('&name',&anum)
+new   1: create table depositor values('hari',33)
+create table depositor values('hari',33)
+                       *
+ERROR at line 1:
+ORA-00922: missing or invalid option
+
+
+SQL> /
+Enter value for name: gopi
+Enter value for anum: 234
+old   1: create table depositor values('&name',&anum)
+new   1: create table depositor values('gopi',234)
+create table depositor values('gopi',234)
+                       *
+ERROR at line 1:
+ORA-00922: missing or invalid option
+
+
+SQL> insert into depositor values('&cname',&anum);   
+Enter value for cname: ajay
+Enter value for anum: 234
+old   1: insert into depositor values('&cname',&anum)
+new   1: insert into depositor values('ajay',234)
+insert into depositor values('ajay',234)
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> create table depositor1(cname varchar2(20),anum number(10));
+
+Table created.
+
+SQL> desc depositor1
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CNAME						    VARCHAR2(20)
+ ANUM						    NUMBER(10)
+
+SQL> insert into depositor1 values ('bala',999)
+  2  /
+
+1 row created.
+
+SQL> /
+
+1 row created.
+
+SQL> insert into depositor1 values('anu',345)
+  2  /
+
+1 row created.
+
+SQL> select * from depositor1;
+
+CNAME			   ANUM
+-------------------- ----------
+bala			    999
+bala			    999
+anu			    345
+
+SQL> create table borrower(cname varchar2(20),lno number(10));
+
+Table created.
+
+SQL> insert into borroer('&cname',&lno)
+  2  /
+Enter value for cname: harish
+Enter value for lno: 1
+old   1: insert into borroer('&cname',&lno)
+new   1: insert into borroer('harish',1)
+insert into borroer('harish',1)
+                    *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> /
+Enter value for cname: 'bala'
+Enter value for lno: 345
+old   1: insert into borroer('&cname',&lno)
+new   1: insert into borroer(''bala'',345)
+insert into borroer(''bala'',345)
+                    *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> /
+Enter value for cname: banu
+Enter value for lno: 345
+old   1: insert into borroer('&cname',&lno)
+new   1: insert into borroer('banu',345)
+insert into borroer('banu',345)
+                    *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> select * from borrower;
+
+no rows selected
+
+SQL> insert into borrower  values('&name',&lno);
+Enter value for name: harish
+Enter value for lno: 20
+old   1: insert into borrower  values('&name',&lno)
+new   1: insert into borrower  values('harish',20)
+
+1 row created.
+
+SQL> /
+Enter value for name: balak
+Enter value for lno: 02
+old   1: insert into borrower  values('&name',&lno)
+new   1: insert into borrower  values('balak',02)
+
+1 row created.
+
+SQL> /
+Enter value for name: nimy
+Enter value for lno: 03
+old   1: insert into borrower  values('&name',&lno)
+new   1: insert into borrower  values('nimy',03)
+
+1 row created.
+
+SQL> arun
+SP2-0042: unknown command "arun" - rest of line ignored.
+SQL> 05
+SP2-0226: Invalid line number
+SQL> /
+Enter value for name: arun
+Enter value for lno: 08
+old   1: insert into borrower  values('&name',&lno)
+new   1: insert into borrower  values('arun',08)
+
+1 row created.
+
+SQL> /
+Enter value for name: pavi
+Enter value for lno: 06
+old   1: insert into borrower  values('&name',&lno)
+new   1: insert into borrower  values('pavi',06)
+
+1 row created.
+
+SQL> select * from borrower;
+
+CNAME			    LNO
+-------------------- ----------
+harish			     20
+balak			      2
+nimy			      3
+arun			      8
+pavi			      6
+
+SQL> create table supplier(sno number(10),pno number(10),color varchar2(15),quantity number(10),primary key(sno,pno));
+
+Table created.
+
+SQL> insert into supplier values(&no,&pno,'&color',&quantity);
+Enter value for no: 1002
+Enter value for pno: 404
+Enter value for color: red
+Enter value for quantity: 120
+old   1: insert into supplier values(&no,&pno,'&color',&quantity)
+new   1: insert into supplier values(1002,404,'red',120)
+
+1 row created.
+
+SQL> /
+Enter value for no: 456
+Enter value for pno: 900
+Enter value for color: yellow
+Enter value for quantity: 345
+old   1: insert into supplier values(&no,&pno,'&color',&quantity)
+new   1: insert into supplier values(456,900,'yellow',345)
+
+1 row created.
+
+SQL> /
+Enter value for no: 766
+Enter value for pno: 980
+Enter value for color: white
+Enter value for quantity: 567
+old   1: insert into supplier values(&no,&pno,'&color',&quantity)
+new   1: insert into supplier values(766,980,'white',567)
+
+1 row created.
+
+SQL> /
+Enter value for no: 456
+Enter value for pno: 8909
+Enter value for color: green
+Enter value for quantity: blue
+old   1: insert into supplier values(&no,&pno,'&color',&quantity)
+new   1: insert into supplier values(456,8909,'green',blue)
+insert into supplier values(456,8909,'green',blue)
+                                             *
+ERROR at line 1:
+ORA-00984: column not allowed here
+
+
+SQL> select * from supplier;
+
+       SNO	  PNO COLOR		QUANTITY
+---------- ---------- --------------- ----------
+      1002	  404 red		     120
+       456	  900 yellow		     345
+       766	  980 white		     567
+
+SQL> commit;

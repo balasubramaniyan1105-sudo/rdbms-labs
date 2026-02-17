@@ -1,0 +1,177 @@
+SQL> spool on;
+SQL> create table borrower7(cname varchar2(20),lno number(10));
+
+Table created.
+
+SQL> insert into borrower7 values('&cname',&lno);
+Enter value for cname: ragu
+Enter value for lno: 1001
+old   1: insert into borrower7 values('&cname',&lno)
+new   1: insert into borrower7 values('ragu',1001)
+
+1 row created.
+
+SQL> /
+Enter value for cname: thasu
+Enter value for lno: 1002
+old   1: insert into borrower7 values('&cname',&lno)
+new   1: insert into borrower7 values('thasu',1002)
+
+1 row created.
+
+SQL> luffy
+SP2-0042: unknown command "luffy" - rest of line ignored.
+SQL> /
+Enter value for cname: luffy
+Enter value for lno: 1003
+old   1: insert into borrower7 values('&cname',&lno)
+new   1: insert into borrower7 values('luffy',1003)
+
+1 row created.
+
+SQL> /
+Enter value for cname: zoro
+Enter value for lno: 1004
+old   1: insert into borrower7 values('&cname',&lno)
+new   1: insert into borrower7 values('zoro',1004)
+
+1 row created.
+
+SQL> create table Depository7(cname varchar2(20
+  2  
+SQL> create table Depository7(cname varchar2(20),ano number(10));
+
+Table created.
+
+SQL> insert into Depository7 values('&cname','&ano');
+Enter value for cname: thasu
+Enter value for ano: 12345
+old   1: insert into Depository7 values('&cname','&ano')
+new   1: insert into Depository7 values('thasu','12345')
+
+1 row created.
+
+SQL> /
+Enter value for cname: shafu
+Enter value for ano: 12346
+old   1: insert into Depository7 values('&cname','&ano')
+new   1: insert into Depository7 values('shafu','12346')
+
+1 row created.
+
+SQL> / 
+Enter value for cname: ragu
+Enter value for ano: 12347
+old   1: insert into Depository7 values('&cname','&ano')
+new   1: insert into Depository7 values('ragu','12347')
+
+1 row created.
+
+SQL> /
+Enter value for cname: praveen
+Enter value for ano: 12348
+old   1: insert into Depository7 values('&cname','&ano')
+new   1: insert into Depository7 values('praveen','12348')
+
+1 row created.
+
+SQL> select * from borrower7;
+
+CNAME			    LNO
+-------------------- ----------
+ragu			   1001
+thasu			   1002
+luffy			   1003
+zoro			   1004
+
+SQL> select * from Depository7;
+
+CNAME			    ANO
+-------------------- ----------
+thasu			  12345
+shafu			  12346
+ragu			  12347
+praveen 		  12348
+
+SQL> select distinct cname from borrower7 where cname in(select cname from Depository7);
+
+CNAME
+--------------------
+ragu
+thasu
+
+SQL> select distinct cname from borrower7 where cname not in(select cname from Depository7);
+
+CNAME
+--------------------
+zoro
+luffy
+
+SQL> create table branch7(bname varchar2(20),bcity varchar2(20),assets number(7));
+
+Table created.
+
+SQL> insert into branch7 values('&bname','&bcity','&assets');
+Enter value for bname: cantonment
+Enter value for bcity: trichy
+Enter value for assets: 50000
+old   1: insert into branch7 values('&bname','&bcity','&assets')
+new   1: insert into branch7 values('cantonment','trichy','50000')
+
+1 row created.
+
+SQL> /
+Enter value for bname: rockfort
+Enter value for bcity: madurai
+Enter value for assets: 40000
+old   1: insert into branch7 values('&bname','&bcity','&assets')
+new   1: insert into branch7 values('rockfort','madurai','40000')
+
+1 row created.
+
+SQL> /
+Enter value for bname: tnagar
+Enter value for bcity: chennai
+Enter value for assets: 30000
+old   1: insert into branch7 values('&bname','&bcity','&assets')
+new   1: insert into branch7 values('tnagar','chennai','30000')
+
+1 row created.
+
+SQL> /
+Enter value for bname: kknagar
+Enter value for bcity: salem
+Enter value for assets: 20000
+old   1: insert into branch7 values('&bname','&bcity','&assets')
+new   1: insert into branch7 values('kknagar','salem','20000')
+
+1 row created.
+
+SQL> /
+Enter value for bname: rockfort
+Enter value for bcity: trichy
+Enter value for assets: 10000
+old   1: insert into branch7 values('&bname','&bcity','&assets')
+new   1: insert into branch7 values('rockfort','trichy','10000')
+
+1 row created.
+
+SQL> select bname,assets from branch7 where assets>some(select assets from branch7 where bcity='madurai');
+
+BNAME			 ASSETS
+-------------------- ----------
+cantonment		  50000
+SQL> select bname,assets from branch7 where assets>all(select assets from branch7 where bcity='madurai');
+
+BNAME			 ASSETS
+-------------------- ----------
+cantonment		  50000
+SQL> select max(sum_assets) from (select bname, sum(assets) as sum_assets from branch7 group by bname);
+
+MAX(SUM_ASSETS)
+---------------
+	  50000
+
+SQL> commit;
+
+Commit complete.
